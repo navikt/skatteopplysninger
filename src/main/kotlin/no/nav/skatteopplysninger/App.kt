@@ -3,13 +3,32 @@
  */
 package no.nav.skatteopplysninger
 
-class App {
-    val greeting: String
-        get() {
-            return "Hello World!"
+import io.ktor.server.application.Application
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import io.ktor.server.routing.route
+import io.ktor.server.routing.routing
+
+private fun Application.module() {
+    routing {
+        internalNaisRoutes()
+    }
+}
+
+private fun Route.internalNaisRoutes() {
+    route("internal") {
+        get("/isalive") {
+            call.respondText("ALIVE")
         }
+        get("/isready") {
+            call.respondText("READY")
+        }
+    }
 }
 
 fun main() {
-    println(App().greeting)
+    embeddedServer(factory = Netty, port = 8080, module = Application::module).start(wait = true)
 }
