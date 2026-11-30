@@ -1,0 +1,59 @@
+name: Deploy application
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'LICENCE'
+      - 'CODEOWNERS'
+      - '.gitignore'
+      - '.editorconfig'
+      - 'dokumentasjon/**'
+  schedule:
+    - cron: '0 8 * * 1'
+
+env:
+  TZ: Europe/Oslo
+
+jobs:
+  build-and-test:
+    permissions:
+      contents: read
+    name: Build and test
+    uses: navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-build-test-app.yaml@f6a6b44d0edd525d7cc0614394a4af5a2b7ea04d # ratchet:navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-build-test-app.yaml@v1.1.2
+    with:
+      upload-artifact: true
+
+  dependency-submission:
+    permissions:
+      contents: write
+    name: Submit dependency graph
+    uses: navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@f6a6b44d0edd525d7cc0614394a4af5a2b7ea04d # ratchet:navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-dependency-submission.yaml@v1.1.2
+
+  build-push-image:
+    permissions:
+      contents: read
+      id-token: write
+    needs: [build-and-test]
+    name: Build push dev image
+    uses: navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-build-push-image.yaml@f6a6b44d0edd525d7cc0614394a4af5a2b7ea04d # ratchet:navikt/skatt-og-trekk-gha-workflows/.github/workflows/gradle-build-push-image.yaml@v1.1.2
+    secrets: inherit
+    with:
+      dockerfile: "./.nais/Dockerfile"
+      use-artifact: true
+
+  deploy-dev:
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+      deployments: write
+    needs: [build-push-image]
+    name: Deploy to dev-gcp
+    uses: navikt/skatt-og-trekk-gha-workflows/.github/workflows/nais-deploy.yaml@f6a6b44d0edd525d7cc0614394a4af5a2b7ea04d # ratchet:navikt/skatt-og-trekk-gha-workflows/.github/workflows/nais-bygg-og-deploy.yaml@v1.1.2
+    with:
+      cluster: dev-gcp
+      resource: .nais/dev/naiserator-dev.yaml
+      image: ${{ needs.build-push-image.outputs.image }}
