@@ -20,13 +20,13 @@ private fun Application.module() {
 
 private fun Route.internalNaisRoutes() {
     route("internal") {
-        get("/isalive") {
+        get("/isAlive") {
             call.respondText("ALIVE")
         }
-        get("/isready") {
+        get("/isReady") {
             call.respondText("READY")
         }
-        get("metrics") {
+        get("/metrics") {
             call.respondText(Metrikker.register.scrape())
         }
     }
