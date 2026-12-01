@@ -26,6 +26,9 @@ private fun Route.internalNaisRoutes() {
         get("/isready") {
             call.respondText("READY")
         }
+        get("metrics") {
+            call.respondText(Metrikker.register.scrape())
+        }
     }
 }
 

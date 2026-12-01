@@ -8,6 +8,7 @@ repositories {
 }
 
 val ktorVersion = "3.6.2"
+val prometheusVersion = "1.18.0"
 
 
 dependencies {
@@ -18,6 +19,8 @@ dependencies {
 
     implementation("io.ktor:ktor-server-core:${ktorVersion}")
     implementation("io.ktor:ktor-server-netty:${ktorVersion}")
+
+    implementation("io.micrometer:micrometer-registry-prometheus:${prometheusVersion}")
 }
 
 java {
@@ -27,7 +30,7 @@ java {
 }
 
 application {
-    mainClass = "no.nav.skatteopplysninger.AppKt"
+    mainClass = "no.nav.skatteopplysninger.ApplikasjonKt"
 }
 
 tasks.named<Test>("test") {
