@@ -10,6 +10,7 @@ repositories {
 val ktorVersion = "3.6.2"
 val prometheusVersion = "1.18.0"
 val logbackVersion = "1.6.8"
+val kafkaVersion = "4.4.0"
 
 
 dependencies {
@@ -23,6 +24,8 @@ dependencies {
 
     implementation("io.micrometer:micrometer-registry-prometheus:${prometheusVersion}")
     implementation("ch.qos.logback:logback-classic:${logbackVersion}")
+
+    implementation("org.apache.kafka:kafka-clients:${kafkaVersion}")
 }
 
 java {
