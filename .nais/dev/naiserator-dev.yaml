@@ -42,6 +42,9 @@ spec:
     autoInstrumentation:
       enabled: true
       runtime: java
+  spec:
+    kafka:
+      pool: nav-dev
   gcp:
     sqlInstances:
       - type: POSTGRES_18
