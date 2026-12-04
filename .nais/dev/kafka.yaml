@@ -7,3 +7,7 @@ metadata:
         team: skatt-og-trekk
 spec:
     pool: nav-dev
+    acl:
+        team: skatt-og-trekk
+        application: skatteopplysninger
+        access: readwrite
