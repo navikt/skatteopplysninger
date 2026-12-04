@@ -11,3 +11,6 @@ spec:
     - team: skatt-og-trekk
       application: skatteopplysninger
       access: readwrite
+    - team: skatt-og-trekk
+      application: trekkopplysninger
+      access: readwrite
