@@ -1,13 +1,13 @@
 apiVersion: kafka.nais.io/v1
 kind: Topic
 metadata:
-    name: skatt-og-trekk
-    namespace: skatt-og-trekk
-    labels:
-        team: skatt-og-trekk
+  name: skatt-og-trekk
+  namespace: skatt-og-trekk
+  labels:
+    team: skatt-og-trekk
 spec:
-    pool: nav-dev
-    acl:
-        team: skatt-og-trekk
-        application: skatteopplysninger
-        access: readwrite
+  pool: nav-dev
+  acl:
+    - team: skatt-og-trekk
+      application: skatteopplysninger
+      access: readwrite
