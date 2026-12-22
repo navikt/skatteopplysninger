@@ -2,24 +2,30 @@ package no.nav.skatteopplysninger.kafka
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import mu.KotlinLogging
 import org.apache.kafka.clients.consumer.Consumer
 import org.apache.kafka.clients.consumer.KafkaConsumer
-import tools.jackson.databind.JsonNode
+import org.slf4j.MarkerFactory
 import tools.jackson.databind.ObjectMapper
 import java.time.Duration
+
+private val logger = KotlinLogging.logger { }
+private val team_logs = MarkerFactory.getMarker("TEAM_LOGS")
 
 class KafkaMeldingsmottak {
     private val mapper = ObjectMapper()
     private val consumer: Consumer<String, String> =
         KafkaConsumer(KafkaKonfigurasjon.default.consumerConfig("skatteopplysninger"))
 
-    suspend fun start(onMessage: (json: JsonNode) -> Unit) {
+    suspend fun start() {
         consumer.subscribe(listOf("skatt-og-trekk.skatt-og-trekk"))
         withContext(Dispatchers.IO) {
             while (true) {
                 consumer.poll(Duration.ofMillis(100)).forEach { record ->
                     val json = mapper.readTree(record.value())
-                    onMessage(json)
+                    logger.info(marker = team_logs) {
+                        "Kafka-melding: $json"
+                    }
                 }
             }
         }

@@ -15,11 +15,6 @@ import no.nav.skatteopplysninger.kafka.KafkaKonfigurasjon
 import no.nav.skatteopplysninger.kafka.KafkaMeldingsmottak
 import org.apache.kafka.clients.admin.AdminClient
 import java.util.concurrent.TimeUnit
-import org.slf4j.MarkerFactory
-import mu.KotlinLogging
-
-private val logger = KotlinLogging.logger { }
-private val team_logs = MarkerFactory.getMarker("TEAM_LOGS")
 
 val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
 
@@ -30,11 +25,7 @@ private fun Application.module() {
 
     val meldingsmottak = KafkaMeldingsmottak()
     launch {
-        meldingsmottak.start { json ->
-            logger.info(marker = team_logs) {
-                "Kafka-melding: $json"
-            }
-        }
+        meldingsmottak.start()
     }
 
     monitor.subscribe(ApplicationStopping) {
