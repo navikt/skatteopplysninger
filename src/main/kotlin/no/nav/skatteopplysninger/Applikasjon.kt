@@ -1,8 +1,8 @@
 package no.nav.skatteopplysninger
 
 import io.ktor.server.application.Application
+import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
-import io.ktor.server.netty.Netty
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
@@ -50,5 +50,5 @@ private fun Route.internalNaisRoutes() {
 }
 
 fun main() {
-    embeddedServer(factory = Netty, port = 8080, module = Application::module).start(wait = true)
+    embeddedServer(factory = CIO, port = 8080, module = Application::module).start(wait = true)
 }

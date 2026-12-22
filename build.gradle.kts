@@ -20,7 +20,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     implementation("io.ktor:ktor-server-core:${ktorVersion}")
-    implementation("io.ktor:ktor-server-netty:${ktorVersion}")
+    implementation("io.ktor:ktor-server-cio:${ktorVersion}")
 
     implementation("io.micrometer:micrometer-registry-prometheus:${prometheusVersion}")
     implementation("ch.qos.logback:logback-classic:${logbackVersion}")
