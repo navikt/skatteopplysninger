@@ -2,6 +2,7 @@ package no.nav.skatteopplysninger
 
 import io.ktor.server.application.Application
 import io.ktor.server.cio.CIO
+import io.ktor.server.application.ApplicationStopping
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
@@ -9,14 +10,35 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.route
 import io.ktor.server.routing.routing
+import kotlinx.coroutines.launch
+import no.nav.skatteopplysninger.kafka.KafkaKonfigurasjon
+import no.nav.skatteopplysninger.kafka.KafkaMeldingsmottak
 import org.apache.kafka.clients.admin.AdminClient
 import java.util.concurrent.TimeUnit
+import org.slf4j.MarkerFactory
+import mu.KotlinLogging
+
+private val logger = KotlinLogging.logger { }
+private val team_logs = MarkerFactory.getMarker("TEAM_LOGS")
 
 val kafkaAdminklient = AdminClient.create(KafkaKonfigurasjon.default.adminConfig())
 
 private fun Application.module() {
     routing {
         internalNaisRoutes()
+    }
+
+    val meldingsmottak = KafkaMeldingsmottak()
+    launch {
+        meldingsmottak.start { json ->
+            logger.info(marker = team_logs) {
+                "Kafka-melding: $json"
+            }
+        }
+    }
+
+    monitor.subscribe(ApplicationStopping) {
+        meldingsmottak.stop()
     }
 }
 

@@ -1,4 +1,4 @@
-package no.nav.skatteopplysninger
+package no.nav.skatteopplysninger.kafka
 
 import org.apache.kafka.clients.CommonClientConfigs
 import org.apache.kafka.clients.consumer.ConsumerConfig
