@@ -22,6 +22,8 @@ class KafkaMeldingsmottak {
         withContext(Dispatchers.IO) {
             while (true) {
                 consumer.poll(Duration.ofMillis(100)).forEach { record ->
+                    logger.info{ "Leser kafka-melding" }
+                    logger.info(marker = team_logs) { "Prøver å parse kafka-melding, og prøver å logger til team-logs" }
                     val json = mapper.readTree(record.value())
                     logger.info(marker = team_logs) {
                         "Kafka-melding: $json"
