@@ -8,8 +8,8 @@ repositories {
 }
 
 val ktorVersion = "3.6.2"
-val prometheusVersion = "1.18.0"
-val logbackVersion = "1.6.8"
+val prometheusVersion = "1.18.1"
+val logbackVersion = "1.6.10"
 val logstashVersion = "9.0"
 val kotlinLoggingVersion = "3.0.5"
 val kafkaVersion = "4.4.0"
