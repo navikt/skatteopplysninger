@@ -7,7 +7,7 @@ repositories {
     mavenCentral()
 }
 
-val ktorVersion = "3.6.2"
+val ktorVersion = "3.6.3"
 val prometheusVersion = "1.18.1"
 val logbackVersion = "1.6.10"
 val logstashVersion = "9.0"
